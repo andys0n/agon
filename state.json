@@ -1,0 +1,21 @@
+{
+  "coins": {
+    "BTC": {
+      "side": 0,
+      "last_signal": 1797620400000
+    },
+    "ETH": {
+      "side": 0,
+      "last_signal": 1797508800000
+    },
+    "SOL": {
+      "side": 0,
+      "last_signal": 1797616800000
+    }
+  },
+  "day": "2026-12-20",
+  "day_start": 1000.0,
+  "halted": null,
+  "day_blocked": false,
+  "leverage": {}
+}
