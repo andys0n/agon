@@ -2,7 +2,7 @@ name: Agon · Contender Alpha
 
 on:
   schedule:
-    - cron: "7 * * * *"     # every hour at :07 UTC (GitHub can start it a few minutes late)
+    - cron: "8 * * * *"     # every hour at :07 UTC (GitHub can start it a few minutes late)
   workflow_dispatch:        # "Run workflow" button for a manual run
 
 permissions:
