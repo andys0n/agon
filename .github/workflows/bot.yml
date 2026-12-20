@@ -36,9 +36,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,7 +76,16 @@ jobs:
         with:
           path: docs
 
+  # Separate job: GitHub's recommended setup, avoids a race where the dashboard upload isn't visible yet
+  deploy:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Publish dashboard
-        if: always()
         id: deploy
         uses: actions/deploy-pages@v4
