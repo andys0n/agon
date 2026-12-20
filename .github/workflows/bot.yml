@@ -1,0 +1,89 @@
+name: Agon · Contender Alpha
+
+on:
+  schedule:
+    - cron: "7 * * * *"     # every hour at :07 UTC (GitHub can start it a few minutes late)
+  workflow_dispatch:        # "Run workflow" button for a manual run
+
+permissions:
+  contents: write           # save state back to the repo
+  pages: write              # publish the dashboard
+  id-token: write
+
+concurrency:
+  group: agon-alpha       # never two runs at once
+  cancel-in-progress: false
+
+env:
+  CONTENDER: Alpha
+  STRATEGY: EMA 20/50 flip (1h)
+  # ---- mode: "dry" = no orders, "live" = trades the account. Edit here to switch. ----
+  BOT_MODE: dry
+  # ---- frozen settings: don't change them mid-test ----
+  PROPR_API_URL: https://api.beta.propr.xyz/v1
+  COINS: BTC,ETH,SOL
+  RISK_PCT: "0.3"
+  INITIAL_BALANCE: "5000"
+  TARGET_PCT: "10"
+  DAY_GUARD_PCT: "2.0"
+  TOTAL_GUARD_PCT: "4.0"
+  MAX_SIGNAL_AGE_HOURS: "2"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3
+
+      # Manual runs only: prints your Propr accounts (public log, so not on every hourly run)
+      - name: List Propr accounts
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PROPR_API_KEY: ${{ secrets.PROPR_API_KEY }}
+        run: python ema_flip_bot.py --list-accounts
+
+      - name: Run bot
+        env:
+          PROPR_API_KEY: ${{ secrets.PROPR_API_KEY }}
+          PROPR_ACCOUNT_ID: ${{ secrets.PROPR_ACCOUNT_ID }}
+        run: |
+          if [ "$BOT_MODE" = "live" ]; then python ema_flip_bot.py; else python ema_flip_bot.py --dry-run; fi
+
+      - name: Build dashboard
+        if: always()
+        env:
+          PROPR_API_KEY: ${{ secrets.PROPR_API_KEY }}
+          PROPR_ACCOUNT_ID: ${{ secrets.PROPR_ACCOUNT_ID }}
+        run: python dashboard.py "$BOT_MODE"
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "agon-bot"
+          git config user.email "agon-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "bot run $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
+
+      - name: Upload dashboard
+        if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Publish dashboard
+        if: always()
+        id: deploy
+        uses: actions/deploy-pages@v4
