@@ -23,10 +23,13 @@ env:
   PROPR_API_URL: https://api.beta.propr.xyz/v1
   COINS: BTC,ETH,SOL
   RISK_PCT: "0.3"
-  INITIAL_BALANCE: "5000"
+  INITIAL_BALANCE: "1000"
   TARGET_PCT: "10"
   DAY_GUARD_PCT: "2.0"
   TOTAL_GUARD_PCT: "4.0"
+  # ---- this Propr account's own rules (beta Free Trial 1K) ----
+  PROPR_DAY_LIMIT_PCT: "5"
+  PROPR_TOTAL_LIMIT_PCT: "10"
   MAX_SIGNAL_AGE_HOURS: "2"
 
 jobs:
@@ -44,13 +47,6 @@ jobs:
           python-version: "3.12"
 
       - run: pip install requests==2.32.3
-
-      # Manual runs only: prints your Propr accounts (public log, so not on every hourly run)
-      - name: List Propr accounts
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          PROPR_API_KEY: ${{ secrets.PROPR_API_KEY }}
-        run: python ema_flip_bot.py --list-accounts
 
       - name: Run bot
         env:

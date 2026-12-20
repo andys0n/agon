@@ -20,8 +20,6 @@ from pathlib import Path
 from ema_flip_bot import BETA_URL, HERE, Propr, cfg, load_env
 
 GREEK = {"Alpha": "Α", "Beta": "Β", "Gamma": "Γ", "Delta": "Δ", "Epsilon": "Ε", "Zeta": "Ζ", "Eta": "Η", "Theta": "Θ"}
-PROPR_DAY_LIMIT = 3.0    # Propr's own rules (static drawdown, from the start balance)
-PROPR_TOTAL_LIMIT = 5.0
 TEMPLATE = HERE / "dashboard_template.html"
 OUT = HERE / "docs" / "index.html"
 
@@ -214,7 +212,7 @@ def build(mode):
         contender=dict(name=contender, letter=GREEK[contender], strategy=cfg("STRATEGY")), env="Demo" if "beta" in url else "Real account", coins=coins,
         cfg=dict(init=init, target=cfg("TARGET_PCT", cast=float), risk=cfg("RISK_PCT", "0.3", float),
                  day_guard=cfg("DAY_GUARD_PCT", "2.0", float), total_guard=cfg("TOTAL_GUARD_PCT", "4.0", float),
-                 propr_day=PROPR_DAY_LIMIT, propr_total=PROPR_TOTAL_LIMIT),
+                 propr_day=cfg("PROPR_DAY_LIMIT_PCT", cast=float), propr_total=cfg("PROPR_TOTAL_LIMIT_PCT", cast=float)),
         status=status, propr=attempt, balance=balance, meters=meters, max_dd=max_dd,
         equity=equity, daily=daily, stats=trade_stats(trades), trades=trades, open=open_pos, activity=activity)
 

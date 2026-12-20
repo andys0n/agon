@@ -18,14 +18,13 @@ Repo → **Settings → Pages → Source: GitHub Actions**.
 ## 3. Secrets
 Repo → **Settings → Secrets and variables → Actions → New repository secret**:
 - `PROPR_API_KEY`: your Propr API key
-- `PROPR_ACCOUNT_ID`: the $5K free-trial demo account ID (step 4 shows it)
+- `PROPR_ACCOUNT_ID`: the $1K beta Free Trial account ID (step 4 shows it)
 
 ## 4. First run (dry run, no orders)
 1. **Actions** tab → enable workflows → **Agon · Contender Alpha → Run workflow**.
-2. Open the run → step **List Propr accounts**: it shows your accounts. Copy the free-trial account's ID into the
-   `PROPR_ACCOUNT_ID` secret.
-3. That log is public and lists all your Propr account IDs: delete the run afterwards (run page → ⋯ → Delete workflow run).
-4. Run the workflow again. The dashboard appears at `https://andys0n.github.io/agon/`.
+2. Account ID: run `python ema_flip_bot.py --list-accounts` locally (or ask Claude) and save it as the `PROPR_ACCOUNT_ID` secret.
+   Don't print it in a workflow: the repo's logs are public.
+3. Run the workflow again. The dashboard appears at `https://andys0n.github.io/agon/`.
 
 ## 5. Go live on the demo account
 After 2-3 days of clean dry runs: edit `.github/workflows/bot.yml`, change `BOT_MODE: dry` to `BOT_MODE: live`, commit.
