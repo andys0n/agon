@@ -18,7 +18,7 @@ env:
   CONTENDER: Alpha
   STRATEGY: EMA 20/50 flip (1h)
   # ---- mode: "dry" = no orders, "live" = trades the account. Edit here to switch. ----
-  BOT_MODE: dry
+  BOT_MODE: live
   # ---- frozen settings: don't change them mid-test ----
   PROPR_API_URL: https://api.beta.propr.xyz/v1
   COINS: BTC,ETH,SOL
