@@ -357,7 +357,7 @@ const P = D.propr;
 $("proprBox").innerHTML = P
   ? `Propr challenge: <b class="${P.status === "failed" ? "down" : P.status === "passed" ? "up" : ""}">${esc(P.status)}</b>` +
     (P.failure ? ` · ${esc(P.failure.replaceAll("_", " "))}` : "") +
-    `<br>Losses are measured from the $${C.init.toLocaleString()} start (static drawdown). Equity is sampled hourly.`
+    `<br>Losses are measured from the $${C.init.toLocaleString()} start (static drawdown). Equity is sampled hourly.${D.env === "Demo" ? " Beta fees are lower than on the real site, so results here run slightly flattering." : ""}`
   : "Propr challenge status unavailable (account ID not set yet).";
 
 // ---------- open positions ----------
