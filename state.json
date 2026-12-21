@@ -9,8 +9,12 @@
       "position_id": "urn:prp-position:32NiN3jR396v"
     },
     "ETH": {
-      "side": 0,
-      "last_signal": 1797508800000
+      "side": -1,
+      "last_signal": 1797832800000,
+      "stop": "1543.8",
+      "entry": 1511.6,
+      "qty": "0.09",
+      "position_id": "urn:prp-position:L2SfSEchsYfG"
     },
     "SOL": {
       "side": 0,
@@ -22,6 +26,7 @@
   "halted": null,
   "day_blocked": false,
   "leverage": {
-    "BTC": 10
+    "BTC": 10,
+    "ETH": 10
   }
 }
