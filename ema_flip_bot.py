@@ -166,8 +166,14 @@ class Propr:
         d = self.req("GET", self.acct("/positions"), params={"base": coin, "status": "open", "limit": 20}).get("data", [])
         return [p for p in d if float(p.get("quantity") or 0) > 0]
 
-    def open_orders(self, coin):
-        return self.req("GET", self.acct("/orders"), params={"base": coin, "status": "open", "limit": 50}).get("data", [])
+    def position_orders(self, position_id):
+        """Every still-active order attached to a position. No status filter: a stop waiting to trigger
+        isn't reported as status 'open', so we drop only the finished states instead."""
+        if not position_id:
+            return []
+        d = self.req("GET", self.acct("/orders"), params={"positionId": position_id, "limit": 50}).get("data", [])
+        return [o for o in d if o.get("positionId") == position_id
+                and o.get("status") not in ("filled", "cancelled", "rejected", "expired")]
 
     def cancel(self, order_id):
         if self.dry:
@@ -249,9 +255,9 @@ class Bot:
         return "timeout"
 
     def close(self, coin, reason):
-        for o in self.api.open_orders(coin):
-            self.api.cancel(o["orderId"])
         for p in self.api.positions(coin):
+            for o in self.api.position_orders(p["positionId"]):
+                self.api.cancel(o["orderId"])
             close_side = "sell" if p["positionSide"] == "long" else "buy"
             self.api.place(coin, "market", close_side, p["positionSide"], p["quantity"], reduce=True, close=True)
             log(f"  {coin}: closed {p['positionSide']} {p['quantity']} ({reason})")
@@ -289,7 +295,11 @@ class Bot:
         return True
 
     def ensure_stop(self, coin, cs, pos):
-        stops = [o for o in self.api.open_orders(coin) if o.get("type") == "stop_market"]
+        stops = [o for o in self.api.position_orders(pos["positionId"]) if o.get("type") == "stop_market"]
+        if len(stops) > 1 and not self.dry:
+            for o in stops[1:]:
+                self.api.cancel(o["orderId"])
+            log(f"  {coin}: removed {len(stops) - 1} duplicate stop order(s), kept one (status {stops[0].get('status')})")
         if stops or self.dry:
             return
         close_side = "sell" if cs["side"] == 1 else "buy"
@@ -351,7 +361,7 @@ class Bot:
             # exit price logged as the stop level (stop_market may slip a little)
             self.note(coin, "stopped/closed outside bot", "long" if cs["side"] == 1 else "short",
                       cs.get("qty", ""), cs.get("stop", ""), cs.get("stop", ""), f"{eq:.2f}")
-            for o in self.api.open_orders(coin):
+            for o in self.api.position_orders(cs.get("position_id")):
                 self.api.cancel(o["orderId"])
             cs["side"] = 0
             self.save()
