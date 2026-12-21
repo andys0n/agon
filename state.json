@@ -17,8 +17,12 @@
       "position_id": "urn:prp-position:L2SfSEchsYfG"
     },
     "SOL": {
-      "side": 0,
-      "last_signal": 1797616800000
+      "side": -1,
+      "last_signal": 1797847200000,
+      "stop": "59.403",
+      "entry": 58.094,
+      "qty": "2.2",
+      "position_id": "urn:prp-position:upUHg2z9Fk7X"
     }
   },
   "day": "2026-12-21",
@@ -27,6 +31,7 @@
   "day_blocked": false,
   "leverage": {
     "BTC": 10,
-    "ETH": 10
+    "ETH": 10,
+    "SOL": 1
   }
 }
