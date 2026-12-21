@@ -1,8 +1,12 @@
 {
   "coins": {
     "BTC": {
-      "side": 0,
-      "last_signal": 1797620400000
+      "side": -1,
+      "last_signal": 1797822000000,
+      "stop": "46823",
+      "entry": 45768.5425,
+      "qty": "0.002",
+      "position_id": "urn:prp-position:32NiN3jR396v"
     },
     "ETH": {
       "side": 0,
@@ -17,5 +21,7 @@
   "day_start": 1000.0,
   "halted": null,
   "day_blocked": false,
-  "leverage": {}
+  "leverage": {
+    "BTC": 10
+  }
 }
