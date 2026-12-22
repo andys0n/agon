@@ -121,6 +121,15 @@
   .reason.stop { color: var(--down); background: rgba(248,113,113,0.08); }
   .reason.guard { color: var(--warn); background: rgba(251,146,60,0.08); }
 
+  .whatif { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: center; }
+  .whatif .big { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; }
+  .whatif input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+  .whatif .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+  .whatif .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; }
+  .whatif .res div { background: rgba(10,10,12,0.55); padding: 14px; }
+  .whatif .res div > span { display: block; font-size: 12px; color: var(--muted); }
+  .whatif .res b { display: block; font-size: 19px; font-weight: 600; margin-top: 6px; }
+  @media (max-width: 980px) { .whatif { grid-template-columns: 1fr; } .whatif .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .feed { max-height: 320px; overflow: auto; }
   .feed .ev { display: grid; grid-template-columns: 120px 56px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12px; }
   .feed .ev time { color: var(--faint); }
@@ -185,6 +194,22 @@
     <section class="card s4 positions">
       <div class="card-head"><div class="label">Open positions</div></div>
       <div id="positions"></div>
+    </section>
+
+    <section class="card s12">
+      <div class="card-head"><div class="label">What-if sizing</div><div class="sub">Simulation only. The bot's real risk is set in bot.yml</div></div>
+      <div class="whatif">
+        <div>
+          <div class="sub">Risk per trade</div>
+          <div class="big num" id="wiVal"></div>
+          <input type="range" id="wiRisk" min="0.1" max="3" step="0.1" aria-label="Risk per trade in percent">
+          <div class="ticks"><span>0.1%</span><span id="wiReal"></span><span>3%</span></div>
+        </div>
+        <div>
+          <div class="res" id="wiRes"></div>
+          <div class="sub" id="wiNote" style="margin-top:10px"></div>
+        </div>
+      </div>
     </section>
 
     <section class="card s12">
@@ -394,6 +419,38 @@ const renderTrades = () => {
 };
 $("chips").onclick = e => { const c = e.target.dataset.c; if (c) { coinFilter = c; renderChips(); renderTrades(); } };
 renderChips(); renderTrades();
+
+// ---------- what-if sizing ----------
+// Each trade's result in R (P&L / risk at entry) times the chosen risk in $ of the start balance.
+// Approximate: ignores order-size rounding and the equity changing between trades.
+{
+  const closedR = D.trades.filter(t => t.r != null).map(t => t.r);
+  const openR = D.open.map(p => {
+    const risk = Number(p.qty) * Math.abs(p.entry - p.stop);
+    return risk > 0 && p.upnl != null ? {r: p.upnl / risk} : null;
+  }).filter(Boolean);
+  const skipped = D.trades.length - closedR.length;
+  const slider = $("wiRisk");
+  slider.value = C.risk;
+  $("wiReal").textContent = `bot now: ${C.risk}%`;
+  const render = () => {
+    const pctRisk = Number(slider.value), unit = C.init * pctRisk / 100;
+    const closed = closedR.reduce((a, r) => a + r, 0) * unit;
+    const open = openR.reduce((a, o) => a + o.r, 0) * unit;
+    const allStops = -openR.length * unit;
+    $("wiVal").textContent = pctRisk.toFixed(1) + "%";
+    $("wiRes").innerHTML = [
+      ["Closed trades", `<span class="${cls(closed)}">${usd(closed, true)}</span>`],
+      ["Open trades now", `<span class="${cls(open)}">${usd(open, true)}</span>`],
+      ["Total", `<span class="${cls(closed + open)}">${usd(closed + open, true)} <span class="muted" style="font-size:13px">${pct((closed + open) / C.init * 100)}</span></span>`],
+      ["If all open stops hit", openR.length ? `<span class="down">${usd(allStops, true)}</span>` : "–"],
+    ].map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join("");
+    $("wiNote").textContent = `$${unit.toFixed(2)} risked per trade · ${closedR.length} closed and ${openR.length} open trades` +
+      (skipped ? ` · ${skipped} closed trade(s) without a logged stop left out` : "") + " · approximate, ignores order-size rounding";
+  };
+  slider.addEventListener("input", render);
+  render();
+}
 
 // ---------- activity ----------
 $("feed").innerHTML = D.activity.length ? D.activity.map(a => `<div class="ev">
