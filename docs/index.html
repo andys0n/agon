@@ -121,6 +121,15 @@
   .reason.stop { color: var(--down); background: rgba(248,113,113,0.08); }
   .reason.guard { color: var(--warn); background: rgba(251,146,60,0.08); }
 
+  .whatif { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: center; }
+  .whatif .big { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; }
+  .whatif input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+  .whatif .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+  .whatif .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; }
+  .whatif .res div { background: rgba(10,10,12,0.55); padding: 14px; }
+  .whatif .res div > span { display: block; font-size: 12px; color: var(--muted); }
+  .whatif .res b { display: block; font-size: 19px; font-weight: 600; margin-top: 6px; }
+  @media (max-width: 980px) { .whatif { grid-template-columns: 1fr; } .whatif .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .feed { max-height: 320px; overflow: auto; }
   .feed .ev { display: grid; grid-template-columns: 120px 56px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12px; }
   .feed .ev time { color: var(--faint); }
@@ -188,6 +197,22 @@
     </section>
 
     <section class="card s12">
+      <div class="card-head"><div class="label">What-if sizing</div><div class="sub">Simulation only. The bot's real risk is set in bot.yml</div></div>
+      <div class="whatif">
+        <div>
+          <div class="sub">Risk per trade</div>
+          <div class="big num" id="wiVal"></div>
+          <input type="range" id="wiRisk" min="0.1" max="3" step="0.1" aria-label="Risk per trade in percent">
+          <div class="ticks"><span>0.1%</span><span id="wiReal"></span><span>3%</span></div>
+        </div>
+        <div>
+          <div class="res" id="wiRes"></div>
+          <div class="sub" id="wiNote" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card s12">
       <div class="card-head">
         <div class="label">Trades <span id="tradeCount" class="muted"></span></div>
         <div class="chips" id="chips"></div>
@@ -213,7 +238,7 @@
 </div>
 
 <script>
-const D = {"generated":1797958661,"mode":"live","contender":{"name":"Alpha","letter":"\u0391","strategy":"EMA 20/50 flip (1h)"},"env":"Demo","coins":["BTC","ETH","SOL"],"cfg":{"init":1000.0,"target":10.0,"risk":1.0,"day_guard":2.0,"total_guard":4.0,"propr_day":5.0,"propr_total":10.0},"status":{"state":"running","reason":null},"propr":{"status":"active","failure":null},"balance":{"equity":1005.84,"today_pnl":1.87,"today_pct":0.187,"total_pnl":5.84,"total_pct":0.584},"meters":{"today_loss":0.0,"total_loss":0.0,"gain":0.5840000000000032},"max_dd":0.708,"equity":[[1797782598,1000.0],[1797799598,1000.0],[1797800926,1000.0],[1797804508,1000.0],[1797805072,1000.0],[1797810466,1000.0],[1797811711,1000.0],[1797815324,1000.0],[1797818339,1000.0],[1797818907,1000.0],[1797822510,1000.0],[1797826107,1000.36],[1797829705,1000.28],[1797833307,1000.06],[1797836908,999.1],[1797840508,998.93],[1797842799,1001.23],[1797844110,1001.91],[1797847707,1002.28],[1797848044,1003.37],[1797851308,1003.68],[1797854908,1003.19],[1797858509,1003.85],[1797862108,1004.61],[1797865709,1005.23],[1797869311,1004.57],[1797872922,1004.82],[1797876508,1006.42],[1797879142,1006.73],[1797880109,1006.85],[1797883706,1006.83],[1797887309,1006.7],[1797890910,1005.11],[1797894509,1004.65],[1797898114,1003.97],[1797901708,1005.65],[1797902416,1005.3],[1797905305,1004.92],[1797908905,1000.85],[1797912507,1000.23],[1797916120,1002.88],[1797919709,1009.63],[1797923307,1010.74],[1797926906,1010.34],[1797929156,1006.15],[1797930530,1005.0],[1797934106,1006.36],[1797937705,1003.66],[1797941309,1006.47],[1797944906,1007.44],[1797948508,1005.57],[1797952131,1005.54],[1797955706,1005.7],[1797957584,1005.5],[1797958658,1005.84]],"daily":[{"date":"2026-12-20","pnl":0.0,"pct":0.0},{"date":"2026-12-21","pnl":4.65,"pct":0.465},{"date":"2026-12-22","pnl":1.19,"pct":0.119}],"stats":null,"trades":[],"open":[{"coin":"BTC","side":"short","qty":"0.002","entry":45768.5425,"mark":45355.5,"upnl":0.826085,"stop":46823.0,"opened":1797822512},{"coin":"ETH","side":"short","qty":"0.09","entry":1511.6,"mark":1469.55,"upnl":3.7845,"stop":1543.8,"opened":1797833309},{"coin":"SOL","side":"short","qty":"2.2","entry":58.094,"mark":57.4795,"upnl":1.3519,"stop":59.403,"opened":1797847710}],"activity":[{"t":1797847710,"coin":"SOL","action":"open","side":"short","price":58.094},{"t":1797833309,"coin":"ETH","action":"open","side":"short","price":1511.6},{"t":1797822512,"coin":"BTC","action":"open","side":"short","price":45768.5425}]};
+const D = {"generated":1797958717,"mode":"live","contender":{"name":"Alpha","letter":"\u0391","strategy":"EMA 20/50 flip (1h)"},"env":"Demo","coins":["BTC","ETH","SOL"],"cfg":{"init":1000.0,"target":10.0,"risk":1.0,"day_guard":2.0,"total_guard":4.0,"propr_day":5.0,"propr_total":10.0},"status":{"state":"running","reason":null},"propr":{"status":"active","failure":null},"balance":{"equity":1005.82,"today_pnl":1.85,"today_pct":0.185,"total_pnl":5.82,"total_pct":0.582},"meters":{"today_loss":0.0,"total_loss":0.0,"gain":0.582000000000005},"max_dd":0.708,"equity":[[1797782598,1000.0],[1797799598,1000.0],[1797800926,1000.0],[1797804508,1000.0],[1797805072,1000.0],[1797810466,1000.0],[1797811711,1000.0],[1797815324,1000.0],[1797818339,1000.0],[1797818907,1000.0],[1797822510,1000.0],[1797826107,1000.36],[1797829705,1000.28],[1797833307,1000.06],[1797836908,999.1],[1797840508,998.93],[1797842799,1001.23],[1797844110,1001.91],[1797847707,1002.28],[1797848044,1003.37],[1797851308,1003.68],[1797854908,1003.19],[1797858509,1003.85],[1797862108,1004.61],[1797865709,1005.23],[1797869311,1004.57],[1797872922,1004.82],[1797876508,1006.42],[1797879142,1006.73],[1797880109,1006.85],[1797883706,1006.83],[1797887309,1006.7],[1797890910,1005.11],[1797894509,1004.65],[1797898114,1003.97],[1797901708,1005.65],[1797902416,1005.3],[1797905305,1004.92],[1797908905,1000.85],[1797912507,1000.23],[1797916120,1002.88],[1797919709,1009.63],[1797923307,1010.74],[1797926906,1010.34],[1797929156,1006.15],[1797930530,1005.0],[1797934106,1006.36],[1797937705,1003.66],[1797941309,1006.47],[1797944906,1007.44],[1797948508,1005.57],[1797952131,1005.54],[1797955706,1005.7],[1797957584,1005.5],[1797958658,1005.84],[1797958713,1005.82]],"daily":[{"date":"2026-12-20","pnl":0.0,"pct":0.0},{"date":"2026-12-21","pnl":4.65,"pct":0.465},{"date":"2026-12-22","pnl":1.17,"pct":0.117}],"stats":null,"trades":[],"open":[{"coin":"BTC","side":"short","qty":"0.002","entry":45768.5425,"mark":45350.0,"upnl":0.837085,"stop":46823.0,"opened":1797822512},{"coin":"ETH","side":"short","qty":"0.09","entry":1511.6,"mark":1469.65,"upnl":3.7755,"stop":1543.8,"opened":1797833309},{"coin":"SOL","side":"short","qty":"2.2","entry":58.094,"mark":57.4875,"upnl":1.3343,"stop":59.403,"opened":1797847710}],"activity":[{"t":1797847710,"coin":"SOL","action":"open","side":"short","price":58.094},{"t":1797833309,"coin":"ETH","action":"open","side":"short","price":1511.6},{"t":1797822512,"coin":"BTC","action":"open","side":"short","price":45768.5425}]};
 
 const $ = id => document.getElementById(id);
 const usd = (v, sign) => v == null ? "–" :
@@ -394,6 +419,38 @@ const renderTrades = () => {
 };
 $("chips").onclick = e => { const c = e.target.dataset.c; if (c) { coinFilter = c; renderChips(); renderTrades(); } };
 renderChips(); renderTrades();
+
+// ---------- what-if sizing ----------
+// Each trade's result in R (P&L / risk at entry) times the chosen risk in $ of the start balance.
+// Approximate: ignores order-size rounding and the equity changing between trades.
+{
+  const closedR = D.trades.filter(t => t.r != null).map(t => t.r);
+  const openR = D.open.map(p => {
+    const risk = Number(p.qty) * Math.abs(p.entry - p.stop);
+    return risk > 0 && p.upnl != null ? {r: p.upnl / risk} : null;
+  }).filter(Boolean);
+  const skipped = D.trades.length - closedR.length;
+  const slider = $("wiRisk");
+  slider.value = C.risk;
+  $("wiReal").textContent = `bot now: ${C.risk}%`;
+  const render = () => {
+    const pctRisk = Number(slider.value), unit = C.init * pctRisk / 100;
+    const closed = closedR.reduce((a, r) => a + r, 0) * unit;
+    const open = openR.reduce((a, o) => a + o.r, 0) * unit;
+    const allStops = -openR.length * unit;
+    $("wiVal").textContent = pctRisk.toFixed(1) + "%";
+    $("wiRes").innerHTML = [
+      ["Closed trades", `<span class="${cls(closed)}">${usd(closed, true)}</span>`],
+      ["Open trades now", `<span class="${cls(open)}">${usd(open, true)}</span>`],
+      ["Total", `<span class="${cls(closed + open)}">${usd(closed + open, true)} <span class="muted" style="font-size:13px">${pct((closed + open) / C.init * 100)}</span></span>`],
+      ["If all open stops hit", openR.length ? `<span class="down">${usd(allStops, true)}</span>` : "–"],
+    ].map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join("");
+    $("wiNote").textContent = `$${unit.toFixed(2)} risked per trade · ${closedR.length} closed and ${openR.length} open trades` +
+      (skipped ? ` · ${skipped} closed trade(s) without a logged stop left out` : "") + " · approximate, ignores order-size rounding";
+  };
+  slider.addEventListener("input", render);
+  render();
+}
 
 // ---------- activity ----------
 $("feed").innerHTML = D.activity.length ? D.activity.map(a => `<div class="ev">
