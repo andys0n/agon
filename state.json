@@ -1,7 +1,7 @@
 {
   "coins": {
     "BTC": {
-      "side": -1,
+      "side": 0,
       "last_signal": 1797822000000,
       "stop": "46823",
       "entry": 45768.5425,
@@ -17,7 +17,7 @@
       "position_id": "urn:prp-position:L2SfSEchsYfG"
     },
     "SOL": {
-      "side": -1,
+      "side": 0,
       "last_signal": 1797847200000,
       "stop": "59.403",
       "entry": 58.094,
