@@ -9,7 +9,7 @@
       "position_id": "urn:prp-position:32NiN3jR396v"
     },
     "ETH": {
-      "side": -1,
+      "side": 0,
       "last_signal": 1797832800000,
       "stop": "1543.8",
       "entry": 1511.6,
