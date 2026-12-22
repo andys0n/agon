@@ -22,7 +22,7 @@ env:
   # ---- frozen settings: don't change them mid-test ----
   PROPR_API_URL: https://api.beta.propr.xyz/v1
   COINS: BTC,ETH,SOL
-  RISK_PCT: "0.3"
+  RISK_PCT: "1.0"
   INITIAL_BALANCE: "1000"
   TARGET_PCT: "10"
   DAY_GUARD_PCT: "2.0"
