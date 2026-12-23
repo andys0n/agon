@@ -1,7 +1,7 @@
 {
   "coins": {
     "BTC": {
-      "side": 1,
+      "side": 0,
       "last_signal": 1797976800000,
       "stop": "47186",
       "entry": 48332.0,

@@ -9,3 +9,4 @@ utc,coin,action,side,qty,price,stop,equity
 2026-12-22 23:08:33,SOL,open,long,5.9,61.559,59.880,994.40
 2026-12-23 00:08:30,ETH,open,long,0.24,1539.7,1499.2,979.30
 2026-12-23 01:08:30,SOL,stopped/closed outside bot,long,5.9,59.880,59.880,969.17
+2026-12-23 02:08:24,BTC,stopped/closed outside bot,long,0.008,47186,47186,964.76
