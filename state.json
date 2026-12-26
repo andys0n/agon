@@ -17,12 +17,12 @@
       "position_id": "urn:prp-position:44AHMuuC7PZ9"
     },
     "SOL": {
-      "side": 0,
-      "last_signal": 1797980400000,
-      "stop": "59.880",
-      "entry": 61.559,
-      "qty": "5.9",
-      "position_id": "urn:prp-position:BREeXeugHoKf"
+      "side": -1,
+      "last_signal": 1798279200000,
+      "stop": "60.618",
+      "entry": 59.7,
+      "qty": "10.4",
+      "position_id": "urn:prp-position:Mn592NPWM1wK"
     }
   },
   "day": "2026-12-26",
