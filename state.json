@@ -17,7 +17,7 @@
       "position_id": "urn:prp-position:44AHMuuC7PZ9"
     },
     "SOL": {
-      "side": -1,
+      "side": 0,
       "last_signal": 1798279200000,
       "stop": "60.618",
       "entry": 59.7,
@@ -27,7 +27,7 @@
   },
   "day": "2026-12-26",
   "day_start": 961.760081,
-  "halted": null,
+  "halted": "total guard",
   "day_blocked": false,
   "leverage": {
     "BTC": 10,
